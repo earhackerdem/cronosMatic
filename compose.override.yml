@@ -96,13 +96,19 @@ services:
   frontend:
     restart: "no"
     ports:
-      - "5173:80"
+      - "5173:5173"
     build:
       context: .
-      dockerfile: frontend/Dockerfile
-      args:
-        - VITE_API_URL=http://localhost:8000
-        - NODE_ENV=development
+      dockerfile: frontend/Dockerfile.dev
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - NODE_ENV=development
+    volumes:
+      # Bind-mount the source so Vite serves the host code live (instant HMR).
+      - ./frontend:/app/frontend
+      # Anonymous volume keeps the image's installed node_modules from being
+      # shadowed by the host bind-mount above.
+      - /app/frontend/node_modules
 
   playwright:
     build:
