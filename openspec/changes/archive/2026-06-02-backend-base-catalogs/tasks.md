@@ -7,8 +7,8 @@
 
 ## 2. Alembic Migration
 
-- [ ] 2.1 Inside the backend container, run `alembic revision --autogenerate -m "add catalog tables"` and confirm all four tables appear in the generated migration
-- [ ] 2.2 Apply migration with `alembic upgrade head` and verify the four tables exist in `app_test_db` (and dev DB)
+- [x] 2.1 Inside the backend container, run `alembic revision --autogenerate -m "add catalog tables"` and confirm all four tables appear in the generated migration
+- [x] 2.2 Apply migration with `alembic upgrade head` and verify the four tables exist in `app_test_db` (and dev DB)
 
 ## 3. CRUD Router
 
@@ -32,4 +32,4 @@
 - [x] 5.8 Write `test_delete_<entity>` tests asserting HTTP 200 and entry removed
 - [x] 5.9 Write `test_delete_<entity>_not_found` tests asserting HTTP 404
 - [x] 5.10 Write `test_create_<entity>_forbidden` tests using `normal_user_token_headers` asserting HTTP 403 (one per entity is sufficient)
-- [ ] 5.11 Run `docker compose exec backend pytest backend/tests/api/routes/test_catalogs.py -v` and confirm all tests pass
+- [x] 5.11 Run `docker compose exec backend pytest backend/tests/api/routes/test_catalogs.py -v` and confirm all tests pass

@@ -2,8 +2,11 @@ import uuid
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.exc import IntegrityError
 
+from app.api.deps import get_db
 from app.core.config import settings
+from app.main import app
 
 CATALOG_SLUGS = [
     "movements",
@@ -50,6 +53,12 @@ def test_create_catalog_entry_forbidden(
         json={"name": "Should Not Create"},
     )
     assert r.status_code == 403
+
+
+@pytest.mark.parametrize("slug", CATALOG_SLUGS)
+def test_catalog_endpoint_unauthenticated(client: TestClient, slug: str) -> None:
+    r = client.get(_url(slug))
+    assert r.status_code == 401
 
 
 @pytest.mark.parametrize("slug", CATALOG_SLUGS)
@@ -161,3 +170,52 @@ def test_delete_catalog_entry_not_found(
 ) -> None:
     r = client.delete(_url(slug, str(uuid.uuid4())), headers=superuser_token_headers)
     assert r.status_code == 404
+
+
+@pytest.mark.parametrize("slug", CATALOG_SLUGS)
+def test_delete_catalog_entry_fk_conflict(
+    client: TestClient, superuser_token_headers: dict[str, str], slug: str
+) -> None:
+    """A delete blocked by a foreign-key constraint returns 409, not 500.
+
+    No referencing table exists yet (Product is Phase 2), so the IntegrityError
+    is simulated via a session proxy whose delete() raises, exercising the
+    handler's except branch and confirming rollback is invoked.
+    """
+    created = _create(client, superuser_token_headers, slug, f"FK-{slug}-{uuid.uuid4().hex[:8]}")
+
+    class _RaisingSession:
+        def __init__(self, session: object) -> None:
+            self._session = session
+            self.rolled_back = False
+
+        def __getattr__(self, name: str) -> object:
+            return getattr(self._session, name)
+
+        def delete(self, _obj: object) -> None:
+            raise IntegrityError("simulated FK violation", None, Exception())
+
+        def rollback(self) -> None:
+            self.rolled_back = True
+            self._session.rollback()
+
+    proxies: list[_RaisingSession] = []
+
+    def _override_get_db() -> object:
+        for real in get_db():
+            proxy = _RaisingSession(real)
+            proxies.append(proxy)
+            yield proxy
+
+    app.dependency_overrides[get_db] = _override_get_db
+    try:
+        r = client.delete(_url(slug, created["id"]), headers=superuser_token_headers)
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert r.status_code == 409
+    assert any(p.rolled_back for p in proxies)
+
+    # Entry survives the failed delete.
+    r2 = client.get(_url(slug, created["id"]), headers=superuser_token_headers)
+    assert r2.status_code == 200
