@@ -279,9 +279,7 @@ def test_update_password_me_incorrect_password(
     assert updated_user["detail"] == "Incorrect password"
 
 
-def test_update_password_me_no_password_set(
-    client: TestClient, db: Session
-) -> None:
+def test_update_password_me_no_password_set(client: TestClient, db: Session) -> None:
     # Create a user, obtain a token, then clear its password (as happens for
     # social-login users) and verify the password update is rejected.
     email = random_email()
@@ -289,9 +287,7 @@ def test_update_password_me_no_password_set(
     user = crud.create_user(
         session=db, user_create=UserCreate(email=email, password=password)
     )
-    headers = user_authentication_headers(
-        client=client, email=email, password=password
-    )
+    headers = user_authentication_headers(client=client, email=email, password=password)
     user.hashed_password = None
     db.add(user)
     db.commit()

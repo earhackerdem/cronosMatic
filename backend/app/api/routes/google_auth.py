@@ -51,14 +51,16 @@ def google_login() -> RedirectResponse:
         raise HTTPException(status_code=503, detail="Google login is not configured.")
 
     state = secrets.token_urlsafe(32)
-    params = urlencode({
-        "client_id": settings.GOOGLE_CLIENT_ID,
-        "redirect_uri": _google_redirect_uri(),
-        "response_type": "code",
-        "scope": "openid email profile",
-        "state": state,
-        "access_type": "online",
-    })
+    params = urlencode(
+        {
+            "client_id": settings.GOOGLE_CLIENT_ID,
+            "redirect_uri": _google_redirect_uri(),
+            "response_type": "code",
+            "scope": "openid email profile",
+            "state": state,
+            "access_type": "online",
+        }
+    )
     auth_url = f"{_GOOGLE_AUTH_URL}?{params}"
 
     response = RedirectResponse(url=auth_url, status_code=302)
@@ -109,8 +111,14 @@ def google_callback(
         logger.warning("Google token exchange transport error: %s", exc)
         return _redirect_error("google_unreachable")
 
-    if token_response.status_code != 200 or not token_response.json().get("access_token"):
-        logger.warning("Google token exchange failed: status=%s body=%s", token_response.status_code, token_response.text)
+    if token_response.status_code != 200 or not token_response.json().get(
+        "access_token"
+    ):
+        logger.warning(
+            "Google token exchange failed: status=%s body=%s",
+            token_response.status_code,
+            token_response.text,
+        )
         return _redirect_error("google_unreachable")
 
     access_token = token_response.json()["access_token"]
@@ -126,7 +134,11 @@ def google_callback(
         return _redirect_error("google_unreachable")
 
     if userinfo_response.status_code != 200:
-        logger.warning("Google userinfo fetch failed: status=%s body=%s", userinfo_response.status_code, userinfo_response.text)
+        logger.warning(
+            "Google userinfo fetch failed: status=%s body=%s",
+            userinfo_response.status_code,
+            userinfo_response.text,
+        )
         return _redirect_error("google_unreachable")
 
     userinfo = userinfo_response.json()
