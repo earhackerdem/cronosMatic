@@ -86,7 +86,7 @@ function Login() {
     // `showErrorToast` are new references each render — including them
     // re-fires the effect every render. The ref guards against React
     // StrictMode's intentional double-invocation in dev.
-  }, [authError])
+  }, [authError, navigate, showErrorToast])
 
   const onSubmit = (data: FormData) => {
     if (loginMutation.isPending) return

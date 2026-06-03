@@ -72,9 +72,7 @@ test("/auth/callback with access_token stores token and lands on /", async ({
 
   await page.goto(`/auth/callback?access_token=${FAKE_JWT}`)
   await page.waitForURL("/")
-  const stored = await page.evaluate(() =>
-    localStorage.getItem("access_token"),
-  )
+  const stored = await page.evaluate(() => localStorage.getItem("access_token"))
   expect(stored).toBe(FAKE_JWT)
 })
 
@@ -84,9 +82,7 @@ test("/auth/callback with error shows toast and lands on /login", async ({
   await page.goto("/auth/callback?error=access_denied")
   await page.waitForURL((url) => url.pathname === "/login")
   await expect(page.getByText(/Google login failed/i)).toBeVisible()
-  const stored = await page.evaluate(() =>
-    localStorage.getItem("access_token"),
-  )
+  const stored = await page.evaluate(() => localStorage.getItem("access_token"))
   expect(stored).toBeNull()
 })
 
