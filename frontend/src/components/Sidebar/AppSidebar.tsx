@@ -1,4 +1,12 @@
-import { Briefcase, Home, Users } from "lucide-react"
+import {
+  Briefcase,
+  Cog,
+  Gem,
+  Home,
+  Tag,
+  Users,
+  VenetianMask,
+} from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -17,10 +25,26 @@ const baseItems: Item[] = [
   { icon: Briefcase, title: "Items", path: "/items" },
 ]
 
+const catalogItems: Item[] = [
+  { icon: Cog, title: "Movements", path: "/admin/catalogs/movements" },
+  {
+    icon: Gem,
+    title: "Case Materials",
+    path: "/admin/catalogs/case-materials",
+  },
+  {
+    icon: VenetianMask,
+    title: "Target Genders",
+    path: "/admin/catalogs/target-genders",
+  },
+  { icon: Tag, title: "Watch Styles", path: "/admin/catalogs/watch-styles" },
+]
+
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
+  const isSuperuser = currentUser?.is_superuser
 
-  const items = currentUser?.is_superuser
+  const items = isSuperuser
     ? [...baseItems, { icon: Users, title: "Admin", path: "/admin" }]
     : baseItems
 
@@ -31,6 +55,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <Main items={items} />
+        {isSuperuser ? <Main items={catalogItems} label="Catalogs" /> : null}
       </SidebarContent>
       <SidebarFooter>
         <SidebarAppearance />
