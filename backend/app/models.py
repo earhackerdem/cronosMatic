@@ -133,6 +133,7 @@ class NewPassword(SQLModel):
 # Catalog: Movement
 # ---------------------------------------------------------------------------
 
+
 class MovementBase(SQLModel):
     name: str = Field(unique=True, index=True, max_length=255)
     description: str | None = Field(default=None, max_length=500)
@@ -163,6 +164,7 @@ class MovementsPublic(SQLModel):
 # ---------------------------------------------------------------------------
 # Catalog: CaseMaterial
 # ---------------------------------------------------------------------------
+
 
 class CaseMaterialBase(SQLModel):
     name: str = Field(unique=True, index=True, max_length=255)
@@ -195,6 +197,7 @@ class CaseMaterialsPublic(SQLModel):
 # Catalog: TargetGender
 # ---------------------------------------------------------------------------
 
+
 class TargetGenderBase(SQLModel):
     name: str = Field(unique=True, index=True, max_length=255)
     description: str | None = Field(default=None, max_length=500)
@@ -225,6 +228,7 @@ class TargetGendersPublic(SQLModel):
 # ---------------------------------------------------------------------------
 # Catalog: WatchStyle
 # ---------------------------------------------------------------------------
+
 
 class WatchStyleBase(SQLModel):
     name: str = Field(unique=True, index=True, max_length=255)

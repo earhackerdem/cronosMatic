@@ -8,7 +8,7 @@ from app import crud
 from app.core.config import settings
 from app.core.security import verify_password
 from app.models import User, UserCreate
-from tests.utils.user import create_random_user
+from tests.utils.user import create_random_user, user_authentication_headers
 from tests.utils.utils import random_email, random_lower_string
 
 
@@ -277,6 +277,29 @@ def test_update_password_me_incorrect_password(
     assert r.status_code == 400
     updated_user = r.json()
     assert updated_user["detail"] == "Incorrect password"
+
+
+def test_update_password_me_no_password_set(client: TestClient, db: Session) -> None:
+    # Create a user, obtain a token, then clear its password (as happens for
+    # social-login users) and verify the password update is rejected.
+    email = random_email()
+    password = random_lower_string()
+    user = crud.create_user(
+        session=db, user_create=UserCreate(email=email, password=password)
+    )
+    headers = user_authentication_headers(client=client, email=email, password=password)
+    user.hashed_password = None
+    db.add(user)
+    db.commit()
+
+    data = {"current_password": password, "new_password": random_lower_string()}
+    r = client.patch(
+        f"{settings.API_V1_STR}/users/me/password",
+        headers=headers,
+        json=data,
+    )
+    assert r.status_code == 400
+    assert "no password set" in r.json()["detail"]
 
 
 def test_update_user_me_email_exists(

@@ -78,7 +78,9 @@ def test_create_catalog_entry_missing_name(
 def test_read_catalog_entries(
     client: TestClient, superuser_token_headers: dict[str, str], slug: str
 ) -> None:
-    _create(client, superuser_token_headers, slug, f"List-{slug}-{uuid.uuid4().hex[:8]}")
+    _create(
+        client, superuser_token_headers, slug, f"List-{slug}-{uuid.uuid4().hex[:8]}"
+    )
     r = client.get(_url(slug), headers=superuser_token_headers)
     assert r.status_code == 200
     data = r.json()
@@ -97,7 +99,9 @@ def test_read_catalog_entries(
 def test_read_catalog_entry(
     client: TestClient, superuser_token_headers: dict[str, str], slug: str
 ) -> None:
-    created = _create(client, superuser_token_headers, slug, f"Read-{slug}-{uuid.uuid4().hex[:8]}")
+    created = _create(
+        client, superuser_token_headers, slug, f"Read-{slug}-{uuid.uuid4().hex[:8]}"
+    )
     r = client.get(_url(slug, created["id"]), headers=superuser_token_headers)
     assert r.status_code == 200
     data = r.json()
@@ -122,7 +126,9 @@ def test_read_catalog_entry_not_found(
 def test_update_catalog_entry(
     client: TestClient, superuser_token_headers: dict[str, str], slug: str
 ) -> None:
-    created = _create(client, superuser_token_headers, slug, f"Upd-{slug}-{uuid.uuid4().hex[:8]}")
+    created = _create(
+        client, superuser_token_headers, slug, f"Upd-{slug}-{uuid.uuid4().hex[:8]}"
+    )
     new_name = f"Updated-{uuid.uuid4().hex[:8]}"
     r = client.put(
         _url(slug, created["id"]),
@@ -156,7 +162,9 @@ def test_update_catalog_entry_not_found(
 def test_delete_catalog_entry(
     client: TestClient, superuser_token_headers: dict[str, str], slug: str
 ) -> None:
-    created = _create(client, superuser_token_headers, slug, f"Del-{slug}-{uuid.uuid4().hex[:8]}")
+    created = _create(
+        client, superuser_token_headers, slug, f"Del-{slug}-{uuid.uuid4().hex[:8]}"
+    )
     r = client.delete(_url(slug, created["id"]), headers=superuser_token_headers)
     assert r.status_code == 200
     # Confirm gone
@@ -182,7 +190,9 @@ def test_delete_catalog_entry_fk_conflict(
     is simulated via a session proxy whose delete() raises, exercising the
     handler's except branch and confirming rollback is invoked.
     """
-    created = _create(client, superuser_token_headers, slug, f"FK-{slug}-{uuid.uuid4().hex[:8]}")
+    created = _create(
+        client, superuser_token_headers, slug, f"FK-{slug}-{uuid.uuid4().hex[:8]}"
+    )
 
     class _RaisingSession:
         def __init__(self, session: object) -> None:

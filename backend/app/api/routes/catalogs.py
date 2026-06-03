@@ -54,7 +54,8 @@ def create_movement(*, session: SessionDep, item_in: MovementCreate) -> Any:
 def read_movements(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(Movement)).one()
     items = session.exec(select(Movement)).all()
-    return MovementsPublic(data=list(items), count=count)
+    data = [MovementPublic.model_validate(item) for item in items]
+    return MovementsPublic(data=data, count=count)
 
 
 @_movements.get("/{id}", response_model=MovementPublic)
@@ -66,7 +67,9 @@ def read_movement(session: SessionDep, id: uuid.UUID) -> Any:
 
 
 @_movements.put("/{id}", response_model=MovementPublic)
-def update_movement(*, session: SessionDep, id: uuid.UUID, item_in: MovementUpdate) -> Any:
+def update_movement(
+    *, session: SessionDep, id: uuid.UUID, item_in: MovementUpdate
+) -> Any:
     item = session.get(Movement, id)
     if not item:
         raise HTTPException(status_code=404, detail="Movement not found")
@@ -87,7 +90,9 @@ def delete_movement(session: SessionDep, id: uuid.UUID) -> Any:
         session.commit()
     except IntegrityError:
         session.rollback()
-        raise HTTPException(status_code=409, detail="Movement is referenced by other records")
+        raise HTTPException(
+            status_code=409, detail="Movement is referenced by other records"
+        )
     return Message(message="Movement deleted successfully")
 
 
@@ -111,7 +116,8 @@ def create_case_material(*, session: SessionDep, item_in: CaseMaterialCreate) ->
 def read_case_materials(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(CaseMaterial)).one()
     items = session.exec(select(CaseMaterial)).all()
-    return CaseMaterialsPublic(data=list(items), count=count)
+    data = [CaseMaterialPublic.model_validate(item) for item in items]
+    return CaseMaterialsPublic(data=data, count=count)
 
 
 @_case_materials.get("/{id}", response_model=CaseMaterialPublic)
@@ -123,7 +129,9 @@ def read_case_material(session: SessionDep, id: uuid.UUID) -> Any:
 
 
 @_case_materials.put("/{id}", response_model=CaseMaterialPublic)
-def update_case_material(*, session: SessionDep, id: uuid.UUID, item_in: CaseMaterialUpdate) -> Any:
+def update_case_material(
+    *, session: SessionDep, id: uuid.UUID, item_in: CaseMaterialUpdate
+) -> Any:
     item = session.get(CaseMaterial, id)
     if not item:
         raise HTTPException(status_code=404, detail="CaseMaterial not found")
@@ -144,7 +152,9 @@ def delete_case_material(session: SessionDep, id: uuid.UUID) -> Any:
         session.commit()
     except IntegrityError:
         session.rollback()
-        raise HTTPException(status_code=409, detail="CaseMaterial is referenced by other records")
+        raise HTTPException(
+            status_code=409, detail="CaseMaterial is referenced by other records"
+        )
     return Message(message="CaseMaterial deleted successfully")
 
 
@@ -168,7 +178,8 @@ def create_target_gender(*, session: SessionDep, item_in: TargetGenderCreate) ->
 def read_target_genders(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(TargetGender)).one()
     items = session.exec(select(TargetGender)).all()
-    return TargetGendersPublic(data=list(items), count=count)
+    data = [TargetGenderPublic.model_validate(item) for item in items]
+    return TargetGendersPublic(data=data, count=count)
 
 
 @_target_genders.get("/{id}", response_model=TargetGenderPublic)
@@ -180,7 +191,9 @@ def read_target_gender(session: SessionDep, id: uuid.UUID) -> Any:
 
 
 @_target_genders.put("/{id}", response_model=TargetGenderPublic)
-def update_target_gender(*, session: SessionDep, id: uuid.UUID, item_in: TargetGenderUpdate) -> Any:
+def update_target_gender(
+    *, session: SessionDep, id: uuid.UUID, item_in: TargetGenderUpdate
+) -> Any:
     item = session.get(TargetGender, id)
     if not item:
         raise HTTPException(status_code=404, detail="TargetGender not found")
@@ -201,7 +214,9 @@ def delete_target_gender(session: SessionDep, id: uuid.UUID) -> Any:
         session.commit()
     except IntegrityError:
         session.rollback()
-        raise HTTPException(status_code=409, detail="TargetGender is referenced by other records")
+        raise HTTPException(
+            status_code=409, detail="TargetGender is referenced by other records"
+        )
     return Message(message="TargetGender deleted successfully")
 
 
@@ -225,7 +240,8 @@ def create_watch_style(*, session: SessionDep, item_in: WatchStyleCreate) -> Any
 def read_watch_styles(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(WatchStyle)).one()
     items = session.exec(select(WatchStyle)).all()
-    return WatchStylesPublic(data=list(items), count=count)
+    data = [WatchStylePublic.model_validate(item) for item in items]
+    return WatchStylesPublic(data=data, count=count)
 
 
 @_watch_styles.get("/{id}", response_model=WatchStylePublic)
@@ -237,7 +253,9 @@ def read_watch_style(session: SessionDep, id: uuid.UUID) -> Any:
 
 
 @_watch_styles.put("/{id}", response_model=WatchStylePublic)
-def update_watch_style(*, session: SessionDep, id: uuid.UUID, item_in: WatchStyleUpdate) -> Any:
+def update_watch_style(
+    *, session: SessionDep, id: uuid.UUID, item_in: WatchStyleUpdate
+) -> Any:
     item = session.get(WatchStyle, id)
     if not item:
         raise HTTPException(status_code=404, detail="WatchStyle not found")
@@ -258,7 +276,9 @@ def delete_watch_style(session: SessionDep, id: uuid.UUID) -> Any:
         session.commit()
     except IntegrityError:
         session.rollback()
-        raise HTTPException(status_code=409, detail="WatchStyle is referenced by other records")
+        raise HTTPException(
+            status_code=409, detail="WatchStyle is referenced by other records"
+        )
     return Message(message="WatchStyle deleted successfully")
 
 

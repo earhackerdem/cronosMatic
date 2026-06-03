@@ -259,7 +259,6 @@ def test_google_callback_unverified_email(client: TestClient, db: Session) -> No
 # ---------------------------------------------------------------------------
 
 
-
 def test_google_callback_token_exchange_failure(
     client: TestClient, db: Session
 ) -> None:
