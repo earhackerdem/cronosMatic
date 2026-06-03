@@ -9,6 +9,27 @@ export type Body_login_login_access_token = {
     client_secret?: (string | null);
 };
 
+export type CaseMaterialCreate = {
+    name: string;
+    description?: (string | null);
+};
+
+export type CaseMaterialPublic = {
+    name: string;
+    description?: (string | null);
+    id: string;
+};
+
+export type CaseMaterialsPublic = {
+    data: Array<CaseMaterialPublic>;
+    count: number;
+};
+
+export type CaseMaterialUpdate = {
+    name?: (string | null);
+    description?: (string | null);
+};
+
 export type HTTPValidationError = {
     detail?: Array<ValidationError>;
 };
@@ -40,6 +61,27 @@ export type Message = {
     message: string;
 };
 
+export type MovementCreate = {
+    name: string;
+    description?: (string | null);
+};
+
+export type MovementPublic = {
+    name: string;
+    description?: (string | null);
+    id: string;
+};
+
+export type MovementsPublic = {
+    data: Array<MovementPublic>;
+    count: number;
+};
+
+export type MovementUpdate = {
+    name?: (string | null);
+    description?: (string | null);
+};
+
 export type NewPassword = {
     token: string;
     new_password: string;
@@ -50,6 +92,27 @@ export type PrivateUserCreate = {
     password: string;
     full_name: string;
     is_verified?: boolean;
+};
+
+export type TargetGenderCreate = {
+    name: string;
+    description?: (string | null);
+};
+
+export type TargetGenderPublic = {
+    name: string;
+    description?: (string | null);
+    id: string;
+};
+
+export type TargetGendersPublic = {
+    data: Array<TargetGenderPublic>;
+    count: number;
+};
+
+export type TargetGenderUpdate = {
+    name?: (string | null);
+    description?: (string | null);
 };
 
 export type Token = {
@@ -112,6 +175,146 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type WatchStyleCreate = {
+    name: string;
+    description?: (string | null);
+};
+
+export type WatchStylePublic = {
+    name: string;
+    description?: (string | null);
+    id: string;
+};
+
+export type WatchStylesPublic = {
+    data: Array<WatchStylePublic>;
+    count: number;
+};
+
+export type WatchStyleUpdate = {
+    name?: (string | null);
+    description?: (string | null);
+};
+
+export type CatalogsReadMovementsResponse = (MovementsPublic);
+
+export type CatalogsCreateMovementData = {
+    requestBody: MovementCreate;
+};
+
+export type CatalogsCreateMovementResponse = (MovementPublic);
+
+export type CatalogsReadMovementData = {
+    id: string;
+};
+
+export type CatalogsReadMovementResponse = (MovementPublic);
+
+export type CatalogsUpdateMovementData = {
+    id: string;
+    requestBody: MovementUpdate;
+};
+
+export type CatalogsUpdateMovementResponse = (MovementPublic);
+
+export type CatalogsDeleteMovementData = {
+    id: string;
+};
+
+export type CatalogsDeleteMovementResponse = (Message);
+
+export type CatalogsReadCaseMaterialsResponse = (CaseMaterialsPublic);
+
+export type CatalogsCreateCaseMaterialData = {
+    requestBody: CaseMaterialCreate;
+};
+
+export type CatalogsCreateCaseMaterialResponse = (CaseMaterialPublic);
+
+export type CatalogsReadCaseMaterialData = {
+    id: string;
+};
+
+export type CatalogsReadCaseMaterialResponse = (CaseMaterialPublic);
+
+export type CatalogsUpdateCaseMaterialData = {
+    id: string;
+    requestBody: CaseMaterialUpdate;
+};
+
+export type CatalogsUpdateCaseMaterialResponse = (CaseMaterialPublic);
+
+export type CatalogsDeleteCaseMaterialData = {
+    id: string;
+};
+
+export type CatalogsDeleteCaseMaterialResponse = (Message);
+
+export type CatalogsReadTargetGendersResponse = (TargetGendersPublic);
+
+export type CatalogsCreateTargetGenderData = {
+    requestBody: TargetGenderCreate;
+};
+
+export type CatalogsCreateTargetGenderResponse = (TargetGenderPublic);
+
+export type CatalogsReadTargetGenderData = {
+    id: string;
+};
+
+export type CatalogsReadTargetGenderResponse = (TargetGenderPublic);
+
+export type CatalogsUpdateTargetGenderData = {
+    id: string;
+    requestBody: TargetGenderUpdate;
+};
+
+export type CatalogsUpdateTargetGenderResponse = (TargetGenderPublic);
+
+export type CatalogsDeleteTargetGenderData = {
+    id: string;
+};
+
+export type CatalogsDeleteTargetGenderResponse = (Message);
+
+export type CatalogsReadWatchStylesResponse = (WatchStylesPublic);
+
+export type CatalogsCreateWatchStyleData = {
+    requestBody: WatchStyleCreate;
+};
+
+export type CatalogsCreateWatchStyleResponse = (WatchStylePublic);
+
+export type CatalogsReadWatchStyleData = {
+    id: string;
+};
+
+export type CatalogsReadWatchStyleResponse = (WatchStylePublic);
+
+export type CatalogsUpdateWatchStyleData = {
+    id: string;
+    requestBody: WatchStyleUpdate;
+};
+
+export type CatalogsUpdateWatchStyleResponse = (WatchStylePublic);
+
+export type CatalogsDeleteWatchStyleData = {
+    id: string;
+};
+
+export type CatalogsDeleteWatchStyleResponse = (Message);
+
+export type GoogleAuthGoogleLoginResponse = (unknown);
+
+export type GoogleAuthGoogleCallbackData = {
+    code?: (string | null);
+    error?: (string | null);
+    oauthState?: (string | null);
+    state?: (string | null);
+};
+
+export type GoogleAuthGoogleCallbackResponse = (unknown);
 
 export type ItemsReadItemsData = {
     limit?: number;

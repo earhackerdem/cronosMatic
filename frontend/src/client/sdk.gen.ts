@@ -3,7 +3,427 @@
 import type { CancelablePromise } from './core/CancelablePromise';
 import { OpenAPI } from './core/OpenAPI';
 import { request as __request } from './core/request';
-import type { ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+import type { CatalogsReadMovementsResponse, CatalogsCreateMovementData, CatalogsCreateMovementResponse, CatalogsReadMovementData, CatalogsReadMovementResponse, CatalogsUpdateMovementData, CatalogsUpdateMovementResponse, CatalogsDeleteMovementData, CatalogsDeleteMovementResponse, CatalogsReadCaseMaterialsResponse, CatalogsCreateCaseMaterialData, CatalogsCreateCaseMaterialResponse, CatalogsReadCaseMaterialData, CatalogsReadCaseMaterialResponse, CatalogsUpdateCaseMaterialData, CatalogsUpdateCaseMaterialResponse, CatalogsDeleteCaseMaterialData, CatalogsDeleteCaseMaterialResponse, CatalogsReadTargetGendersResponse, CatalogsCreateTargetGenderData, CatalogsCreateTargetGenderResponse, CatalogsReadTargetGenderData, CatalogsReadTargetGenderResponse, CatalogsUpdateTargetGenderData, CatalogsUpdateTargetGenderResponse, CatalogsDeleteTargetGenderData, CatalogsDeleteTargetGenderResponse, CatalogsReadWatchStylesResponse, CatalogsCreateWatchStyleData, CatalogsCreateWatchStyleResponse, CatalogsReadWatchStyleData, CatalogsReadWatchStyleResponse, CatalogsUpdateWatchStyleData, CatalogsUpdateWatchStyleResponse, CatalogsDeleteWatchStyleData, CatalogsDeleteWatchStyleResponse, GoogleAuthGoogleLoginResponse, GoogleAuthGoogleCallbackData, GoogleAuthGoogleCallbackResponse, ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+
+export class CatalogsService {
+    /**
+     * Read Movements
+     * @returns MovementsPublic Successful Response
+     * @throws ApiError
+     */
+    public static readMovements(): CancelablePromise<CatalogsReadMovementsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/movements/'
+        });
+    }
+    
+    /**
+     * Create Movement
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns MovementPublic Successful Response
+     * @throws ApiError
+     */
+    public static createMovement(data: CatalogsCreateMovementData): CancelablePromise<CatalogsCreateMovementResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/catalogs/movements/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Movement
+     * @param data The data for the request.
+     * @param data.id
+     * @returns MovementPublic Successful Response
+     * @throws ApiError
+     */
+    public static readMovement(data: CatalogsReadMovementData): CancelablePromise<CatalogsReadMovementResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/movements/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Movement
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns MovementPublic Successful Response
+     * @throws ApiError
+     */
+    public static updateMovement(data: CatalogsUpdateMovementData): CancelablePromise<CatalogsUpdateMovementResponse> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/api/v1/catalogs/movements/{id}',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Movement
+     * @param data The data for the request.
+     * @param data.id
+     * @returns Message Successful Response
+     * @throws ApiError
+     */
+    public static deleteMovement(data: CatalogsDeleteMovementData): CancelablePromise<CatalogsDeleteMovementResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/catalogs/movements/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Case Materials
+     * @returns CaseMaterialsPublic Successful Response
+     * @throws ApiError
+     */
+    public static readCaseMaterials(): CancelablePromise<CatalogsReadCaseMaterialsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/case-materials/'
+        });
+    }
+    
+    /**
+     * Create Case Material
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns CaseMaterialPublic Successful Response
+     * @throws ApiError
+     */
+    public static createCaseMaterial(data: CatalogsCreateCaseMaterialData): CancelablePromise<CatalogsCreateCaseMaterialResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/catalogs/case-materials/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Case Material
+     * @param data The data for the request.
+     * @param data.id
+     * @returns CaseMaterialPublic Successful Response
+     * @throws ApiError
+     */
+    public static readCaseMaterial(data: CatalogsReadCaseMaterialData): CancelablePromise<CatalogsReadCaseMaterialResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/case-materials/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Case Material
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns CaseMaterialPublic Successful Response
+     * @throws ApiError
+     */
+    public static updateCaseMaterial(data: CatalogsUpdateCaseMaterialData): CancelablePromise<CatalogsUpdateCaseMaterialResponse> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/api/v1/catalogs/case-materials/{id}',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Case Material
+     * @param data The data for the request.
+     * @param data.id
+     * @returns Message Successful Response
+     * @throws ApiError
+     */
+    public static deleteCaseMaterial(data: CatalogsDeleteCaseMaterialData): CancelablePromise<CatalogsDeleteCaseMaterialResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/catalogs/case-materials/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Target Genders
+     * @returns TargetGendersPublic Successful Response
+     * @throws ApiError
+     */
+    public static readTargetGenders(): CancelablePromise<CatalogsReadTargetGendersResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/target-genders/'
+        });
+    }
+    
+    /**
+     * Create Target Gender
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns TargetGenderPublic Successful Response
+     * @throws ApiError
+     */
+    public static createTargetGender(data: CatalogsCreateTargetGenderData): CancelablePromise<CatalogsCreateTargetGenderResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/catalogs/target-genders/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Target Gender
+     * @param data The data for the request.
+     * @param data.id
+     * @returns TargetGenderPublic Successful Response
+     * @throws ApiError
+     */
+    public static readTargetGender(data: CatalogsReadTargetGenderData): CancelablePromise<CatalogsReadTargetGenderResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/target-genders/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Target Gender
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns TargetGenderPublic Successful Response
+     * @throws ApiError
+     */
+    public static updateTargetGender(data: CatalogsUpdateTargetGenderData): CancelablePromise<CatalogsUpdateTargetGenderResponse> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/api/v1/catalogs/target-genders/{id}',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Target Gender
+     * @param data The data for the request.
+     * @param data.id
+     * @returns Message Successful Response
+     * @throws ApiError
+     */
+    public static deleteTargetGender(data: CatalogsDeleteTargetGenderData): CancelablePromise<CatalogsDeleteTargetGenderResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/catalogs/target-genders/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Watch Styles
+     * @returns WatchStylesPublic Successful Response
+     * @throws ApiError
+     */
+    public static readWatchStyles(): CancelablePromise<CatalogsReadWatchStylesResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/watch-styles/'
+        });
+    }
+    
+    /**
+     * Create Watch Style
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns WatchStylePublic Successful Response
+     * @throws ApiError
+     */
+    public static createWatchStyle(data: CatalogsCreateWatchStyleData): CancelablePromise<CatalogsCreateWatchStyleResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/catalogs/watch-styles/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Watch Style
+     * @param data The data for the request.
+     * @param data.id
+     * @returns WatchStylePublic Successful Response
+     * @throws ApiError
+     */
+    public static readWatchStyle(data: CatalogsReadWatchStyleData): CancelablePromise<CatalogsReadWatchStyleResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/catalogs/watch-styles/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Watch Style
+     * @param data The data for the request.
+     * @param data.id
+     * @param data.requestBody
+     * @returns WatchStylePublic Successful Response
+     * @throws ApiError
+     */
+    public static updateWatchStyle(data: CatalogsUpdateWatchStyleData): CancelablePromise<CatalogsUpdateWatchStyleResponse> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/api/v1/catalogs/watch-styles/{id}',
+            path: {
+                id: data.id
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Watch Style
+     * @param data The data for the request.
+     * @param data.id
+     * @returns Message Successful Response
+     * @throws ApiError
+     */
+    public static deleteWatchStyle(data: CatalogsDeleteWatchStyleData): CancelablePromise<CatalogsDeleteWatchStyleResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/catalogs/watch-styles/{id}',
+            path: {
+                id: data.id
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
+
+export class GoogleAuthService {
+    /**
+     * Google Login
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static googleLogin(): CancelablePromise<GoogleAuthGoogleLoginResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/auth/google/login'
+        });
+    }
+    
+    /**
+     * Google Callback
+     * @param data The data for the request.
+     * @param data.code
+     * @param data.state
+     * @param data.error
+     * @param data.oauthState
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static googleCallback(data: GoogleAuthGoogleCallbackData = {}): CancelablePromise<GoogleAuthGoogleCallbackResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/auth/google/callback',
+            cookies: {
+                oauth_state: data.oauthState
+            },
+            query: {
+                code: data.code,
+                state: data.state,
+                error: data.error
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
 
 export class ItemsService {
     /**

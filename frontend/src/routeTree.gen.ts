@@ -19,6 +19,11 @@ import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutAdminIndexRouteImport } from './routes/_layout/admin/index'
+import { Route as LayoutAdminCatalogsWatchStylesRouteImport } from './routes/_layout/admin/catalogs/watch-styles'
+import { Route as LayoutAdminCatalogsTargetGendersRouteImport } from './routes/_layout/admin/catalogs/target-genders'
+import { Route as LayoutAdminCatalogsMovementsRouteImport } from './routes/_layout/admin/catalogs/movements'
+import { Route as LayoutAdminCatalogsCaseMaterialsRouteImport } from './routes/_layout/admin/catalogs/case-materials'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -69,6 +74,35 @@ const LayoutAdminRoute = LayoutAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutAdminIndexRoute = LayoutAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutAdminRoute,
+} as any)
+const LayoutAdminCatalogsWatchStylesRoute =
+  LayoutAdminCatalogsWatchStylesRouteImport.update({
+    id: '/catalogs/watch-styles',
+    path: '/catalogs/watch-styles',
+    getParentRoute: () => LayoutAdminRoute,
+  } as any)
+const LayoutAdminCatalogsTargetGendersRoute =
+  LayoutAdminCatalogsTargetGendersRouteImport.update({
+    id: '/catalogs/target-genders',
+    path: '/catalogs/target-genders',
+    getParentRoute: () => LayoutAdminRoute,
+  } as any)
+const LayoutAdminCatalogsMovementsRoute =
+  LayoutAdminCatalogsMovementsRouteImport.update({
+    id: '/catalogs/movements',
+    path: '/catalogs/movements',
+    getParentRoute: () => LayoutAdminRoute,
+  } as any)
+const LayoutAdminCatalogsCaseMaterialsRoute =
+  LayoutAdminCatalogsCaseMaterialsRouteImport.update({
+    id: '/catalogs/case-materials',
+    path: '/catalogs/case-materials',
+    getParentRoute: () => LayoutAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
@@ -76,21 +110,30 @@ export interface FileRoutesByFullPath {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
+  '/admin': typeof LayoutAdminRouteWithChildren
   '/items': typeof LayoutItemsRoute
   '/settings': typeof LayoutSettingsRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/admin/': typeof LayoutAdminIndexRoute
+  '/admin/catalogs/case-materials': typeof LayoutAdminCatalogsCaseMaterialsRoute
+  '/admin/catalogs/movements': typeof LayoutAdminCatalogsMovementsRoute
+  '/admin/catalogs/target-genders': typeof LayoutAdminCatalogsTargetGendersRoute
+  '/admin/catalogs/watch-styles': typeof LayoutAdminCatalogsWatchStylesRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
   '/items': typeof LayoutItemsRoute
   '/settings': typeof LayoutSettingsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/': typeof LayoutIndexRoute
+  '/admin': typeof LayoutAdminIndexRoute
+  '/admin/catalogs/case-materials': typeof LayoutAdminCatalogsCaseMaterialsRoute
+  '/admin/catalogs/movements': typeof LayoutAdminCatalogsMovementsRoute
+  '/admin/catalogs/target-genders': typeof LayoutAdminCatalogsTargetGendersRoute
+  '/admin/catalogs/watch-styles': typeof LayoutAdminCatalogsWatchStylesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -99,11 +142,16 @@ export interface FileRoutesById {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/_layout/admin': typeof LayoutAdminRoute
+  '/_layout/admin': typeof LayoutAdminRouteWithChildren
   '/_layout/items': typeof LayoutItemsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/_layout/': typeof LayoutIndexRoute
+  '/_layout/admin/': typeof LayoutAdminIndexRoute
+  '/_layout/admin/catalogs/case-materials': typeof LayoutAdminCatalogsCaseMaterialsRoute
+  '/_layout/admin/catalogs/movements': typeof LayoutAdminCatalogsMovementsRoute
+  '/_layout/admin/catalogs/target-genders': typeof LayoutAdminCatalogsTargetGendersRoute
+  '/_layout/admin/catalogs/watch-styles': typeof LayoutAdminCatalogsWatchStylesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,17 +165,26 @@ export interface FileRouteTypes {
     | '/items'
     | '/settings'
     | '/auth/callback'
+    | '/admin/'
+    | '/admin/catalogs/case-materials'
+    | '/admin/catalogs/movements'
+    | '/admin/catalogs/target-genders'
+    | '/admin/catalogs/watch-styles'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
     | '/recover-password'
     | '/reset-password'
     | '/signup'
-    | '/admin'
     | '/items'
     | '/settings'
     | '/auth/callback'
     | '/'
+    | '/admin'
+    | '/admin/catalogs/case-materials'
+    | '/admin/catalogs/movements'
+    | '/admin/catalogs/target-genders'
+    | '/admin/catalogs/watch-styles'
   id:
     | '__root__'
     | '/_layout'
@@ -140,6 +197,11 @@ export interface FileRouteTypes {
     | '/_layout/settings'
     | '/auth/callback'
     | '/_layout/'
+    | '/_layout/admin/'
+    | '/_layout/admin/catalogs/case-materials'
+    | '/_layout/admin/catalogs/movements'
+    | '/_layout/admin/catalogs/target-genders'
+    | '/_layout/admin/catalogs/watch-styles'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -223,18 +285,73 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAdminRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/admin/': {
+      id: '/_layout/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof LayoutAdminIndexRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
+    '/_layout/admin/catalogs/watch-styles': {
+      id: '/_layout/admin/catalogs/watch-styles'
+      path: '/catalogs/watch-styles'
+      fullPath: '/admin/catalogs/watch-styles'
+      preLoaderRoute: typeof LayoutAdminCatalogsWatchStylesRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
+    '/_layout/admin/catalogs/target-genders': {
+      id: '/_layout/admin/catalogs/target-genders'
+      path: '/catalogs/target-genders'
+      fullPath: '/admin/catalogs/target-genders'
+      preLoaderRoute: typeof LayoutAdminCatalogsTargetGendersRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
+    '/_layout/admin/catalogs/movements': {
+      id: '/_layout/admin/catalogs/movements'
+      path: '/catalogs/movements'
+      fullPath: '/admin/catalogs/movements'
+      preLoaderRoute: typeof LayoutAdminCatalogsMovementsRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
+    '/_layout/admin/catalogs/case-materials': {
+      id: '/_layout/admin/catalogs/case-materials'
+      path: '/catalogs/case-materials'
+      fullPath: '/admin/catalogs/case-materials'
+      preLoaderRoute: typeof LayoutAdminCatalogsCaseMaterialsRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
   }
 }
 
+interface LayoutAdminRouteChildren {
+  LayoutAdminIndexRoute: typeof LayoutAdminIndexRoute
+  LayoutAdminCatalogsCaseMaterialsRoute: typeof LayoutAdminCatalogsCaseMaterialsRoute
+  LayoutAdminCatalogsMovementsRoute: typeof LayoutAdminCatalogsMovementsRoute
+  LayoutAdminCatalogsTargetGendersRoute: typeof LayoutAdminCatalogsTargetGendersRoute
+  LayoutAdminCatalogsWatchStylesRoute: typeof LayoutAdminCatalogsWatchStylesRoute
+}
+
+const LayoutAdminRouteChildren: LayoutAdminRouteChildren = {
+  LayoutAdminIndexRoute: LayoutAdminIndexRoute,
+  LayoutAdminCatalogsCaseMaterialsRoute: LayoutAdminCatalogsCaseMaterialsRoute,
+  LayoutAdminCatalogsMovementsRoute: LayoutAdminCatalogsMovementsRoute,
+  LayoutAdminCatalogsTargetGendersRoute: LayoutAdminCatalogsTargetGendersRoute,
+  LayoutAdminCatalogsWatchStylesRoute: LayoutAdminCatalogsWatchStylesRoute,
+}
+
+const LayoutAdminRouteWithChildren = LayoutAdminRoute._addFileChildren(
+  LayoutAdminRouteChildren,
+)
+
 interface LayoutRouteChildren {
-  LayoutAdminRoute: typeof LayoutAdminRoute
+  LayoutAdminRoute: typeof LayoutAdminRouteWithChildren
   LayoutItemsRoute: typeof LayoutItemsRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
-  LayoutAdminRoute: LayoutAdminRoute,
+  LayoutAdminRoute: LayoutAdminRouteWithChildren,
   LayoutItemsRoute: LayoutItemsRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutIndexRoute: LayoutIndexRoute,
