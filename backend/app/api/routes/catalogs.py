@@ -54,7 +54,8 @@ def create_movement(*, session: SessionDep, item_in: MovementCreate) -> Any:
 def read_movements(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(Movement)).one()
     items = session.exec(select(Movement)).all()
-    return MovementsPublic(data=list(items), count=count)
+    data = [MovementPublic.model_validate(item) for item in items]
+    return MovementsPublic(data=data, count=count)
 
 
 @_movements.get("/{id}", response_model=MovementPublic)
@@ -111,7 +112,8 @@ def create_case_material(*, session: SessionDep, item_in: CaseMaterialCreate) ->
 def read_case_materials(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(CaseMaterial)).one()
     items = session.exec(select(CaseMaterial)).all()
-    return CaseMaterialsPublic(data=list(items), count=count)
+    data = [CaseMaterialPublic.model_validate(item) for item in items]
+    return CaseMaterialsPublic(data=data, count=count)
 
 
 @_case_materials.get("/{id}", response_model=CaseMaterialPublic)
@@ -168,7 +170,8 @@ def create_target_gender(*, session: SessionDep, item_in: TargetGenderCreate) ->
 def read_target_genders(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(TargetGender)).one()
     items = session.exec(select(TargetGender)).all()
-    return TargetGendersPublic(data=list(items), count=count)
+    data = [TargetGenderPublic.model_validate(item) for item in items]
+    return TargetGendersPublic(data=data, count=count)
 
 
 @_target_genders.get("/{id}", response_model=TargetGenderPublic)
@@ -225,7 +228,8 @@ def create_watch_style(*, session: SessionDep, item_in: WatchStyleCreate) -> Any
 def read_watch_styles(session: SessionDep) -> Any:
     count = session.exec(select(func.count()).select_from(WatchStyle)).one()
     items = session.exec(select(WatchStyle)).all()
-    return WatchStylesPublic(data=list(items), count=count)
+    data = [WatchStylePublic.model_validate(item) for item in items]
+    return WatchStylesPublic(data=data, count=count)
 
 
 @_watch_styles.get("/{id}", response_model=WatchStylePublic)

@@ -107,6 +107,11 @@ def update_password_me(
     """
     Update own password.
     """
+    if current_user.hashed_password is None:
+        raise HTTPException(
+            status_code=400,
+            detail="User has no password set (e.g. social login); cannot update password",
+        )
     verified, _ = verify_password(body.current_password, current_user.hashed_password)
     if not verified:
         raise HTTPException(status_code=400, detail="Incorrect password")
